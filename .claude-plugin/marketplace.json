@@ -1,0 +1,14 @@
+{
+  "name": "flight-finder",
+  "owner": {
+    "name": "xiauhi"
+  },
+  "description": "Flight Finder: cheapest flights that fit your airlines, days and times, read from real booking sites in your own Chrome.",
+  "plugins": [
+    {
+      "name": "flight-finder",
+      "source": "./",
+      "description": "Find the cheapest flights that fit your airlines, days and times, with promo codes and a shareable PDF."
+    }
+  ]
+}

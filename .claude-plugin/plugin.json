@@ -1,0 +1,11 @@
+{
+  "name": "flight-finder",
+  "version": "0.1.0",
+  "description": "Find the cheapest flights that fit your airlines, days and arrival/departure times, by reading real booking sites in your own Chrome. Adds promo codes and a shareable PDF.",
+  "author": {
+    "name": "xiauhi"
+  },
+  "repository": "https://github.com/xiauhi/flight-finder",
+  "license": "MIT",
+  "keywords": ["flights", "travel", "airfare", "promo-codes", "chrome"]
+}

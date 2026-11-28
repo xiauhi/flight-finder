@@ -1,0 +1,45 @@
+{
+  "title": "Sample: Singapore to Australia",
+  "meta": ["Example data, not real prices", "Prices in SGD, return, 1 adult"],
+  "rules": ["Thu out, Mon back", "Arrive before 20:00", "Fly home 10:00-14:00", "SQ / Qantas / Scoot", "Direct only", "Economy", "1 checked bag"],
+  "routes": [
+    {
+      "route": "SIN - SYD",
+      "options": [
+        {"best": true, "airline": "Qantas", "dates": "18-22 Mar", "flights": "09:25-19:20 / 11:30-17:15", "site": "Booking.com", "price": "S$612"},
+        {"airline": "Singapore Airlines", "dates": "11-15 Mar", "flights": "08:20-18:15 / 10:10-16:05", "site": "Booking.com", "price": "S$688"},
+        {"airline": "Scoot", "dates": "18-22 Mar", "flights": "01:10-11:20 / 21:15-02:45", "site": "Google Flights", "price": "S$455"}
+      ],
+      "note": "Scoot is cheaper but its flight home leaves at 21:15, outside your window."
+    },
+    {
+      "route": "SIN - MEL",
+      "options": [
+        {"best": true, "airline": "Singapore Airlines", "dates": "4-8 Mar", "flights": "09:05-19:15 / 10:40-15:55", "site": "Booking.com", "price": "S$640"},
+        {"airline": "Singapore Airlines", "dates": "11-15 Mar", "flights": "same", "site": "Booking.com", "price": "S$662"},
+        {"airline": "Qantas", "dates": "4-8 Mar", "flights": "10:15-20:30 / 12:00-17:20", "site": "Google Flights", "price": "S$705"}
+      ]
+    },
+    {
+      "route": "SIN - PER",
+      "options": [
+        {"best": true, "airline": "Scoot", "dates": "4-8 Mar", "flights": "07:30-12:40 / 13:45-19:00", "site": "Booking.com", "price": "S$318", "price_note": "Includes a 20 kg checked bag (S$64)"},
+        {"airline": "Singapore Airlines", "dates": "4-8 Mar", "flights": "08:40-13:55 / 12:50-18:05", "site": "Booking.com", "price": "S$420"}
+      ]
+    }
+  ],
+  "notes": ["This is sample data to show the layout. It is not a real search."],
+  "tips": [
+    "Avoid <b>25-29 Mar</b>: the Easter long weekend, the most expensive dates.",
+    "Cheapest dates: Sydney <b>18-22 Mar</b>; Melbourne and Perth <b>4-8 Mar</b>."
+  ],
+  "promos": [
+    {"code": "SAMPLE-AIR", "text": "Example of an airline code: what it gives, who can use it, and the booking and travel dates."},
+    {"code": "SAMPLE-BANK", "text": "Example of a bank-card code: which card, the saving, and when it ends."}
+  ],
+  "includes": [
+    "Scoot prices include one 20 kg checked bag, because the trip rules ask for one.",
+    "No promo codes are applied. The codes above would be extra savings."
+  ],
+  "footer": "Flight Finder sample · prices change often, confirm on the site before booking"
+}
