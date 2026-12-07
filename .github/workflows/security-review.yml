@@ -1,0 +1,39 @@
+# Anthropic's Claude Code Security Review — GitHub check on every pull request.
+# Source: https://github.com/anthropics/claude-code-security-review (MIT)
+#
+# To turn it on for a repo:
+#   1. Copy this file into that repo as  .github/workflows/security-review.yml
+#   2. In the repo on GitHub: Settings > Secrets and variables > Actions >
+#      New repository secret, name CLAUDE_API_KEY, value = an Anthropic API key
+#      (console.anthropic.com). Rafael adds the key himself.
+#   3. Open a pull request: Claude comments on any security problems it finds.
+#
+# Only run it on changes from our own team: Anthropic notes it is not hardened
+# against prompt injection from untrusted pull requests.
+
+name: Security Review
+
+permissions:
+  pull-requests: write   # lets it leave comments on the pull request
+  contents: read
+
+on:
+  pull_request:
+
+jobs:
+  security:
+    # Skip pull requests that come from forks (outside contributors).
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+
+      - uses: anthropics/claude-code-security-review@main
+        with:
+          comment-pr: true
+          claude-api-key: ${{ secrets.CLAUDE_API_KEY }}
+          # Sonnet keeps the cost per review down; switch to claude-opus-5-5 for deeper reviews.
+          claude-model: claude-sonnet-5-5
