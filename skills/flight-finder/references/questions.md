@@ -3,8 +3,9 @@
 These are all the details a search can use. Fill each one from, in this order:
 1. what the user typed after the command;
 2. the saved profile (`~/.flight-finder/profile.json`), if there is one;
-3. what you already know about the person: memory, the project's CLAUDE.md,
-   earlier messages in this conversation, the computer's timezone and locale;
+3. travel facts you already know about the person (home city or airport,
+   usual airlines, currency), the computer's timezone and locale. Don't copy
+   other personal details into the brief or the PDF;
 4. a sensible default.
 
 Mark each detail as **given** (they said it), **known** (from the profile or
