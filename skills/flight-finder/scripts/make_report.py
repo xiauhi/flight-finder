@@ -6,7 +6,7 @@ Usage:
 Page 1: title, trip rules as chips, one summary card per route (its best
 option), then a table of all options. Page 2: tips, promo codes, and what the
 prices include. See example.json for the input shape. Text may use <b> and <i>.
-Needs reportlab:  pip install reportlab
+Needs reportlab:  pip install "reportlab>=4,<6"
 """
 import json
 import re
@@ -22,7 +22,7 @@ try:
     from reportlab.platypus import (Flowable, KeepTogether, PageBreak, Paragraph,
                                     SimpleDocTemplate, Spacer, Table, TableStyle)
 except ImportError:
-    sys.exit("reportlab is missing. Install it with:  pip install reportlab")
+    sys.exit("reportlab is missing. Install it with:  pip install \"reportlab>=4,<6\"")
 
 NAVY = colors.HexColor("#1F3A5F")
 INK = colors.HexColor("#1C2430")
@@ -69,8 +69,18 @@ def esc(text):
     return re.sub(r"<(?!/?(b|i|u|br/?)>)", "&lt;", text)
 
 
+def esc_plain(text):
+    """Escape everything: for text read off web pages (route, airline, dates, flights, site, price)."""
+    return str(text).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
 def P(text, st=BODY):
     return Paragraph(esc(text), st)
+
+
+def T(text, st=BODY):
+    """A paragraph of scraped text: no markup allowed."""
+    return Paragraph(esc_plain(text), st)
 
 
 class Chips(Flowable):
@@ -119,10 +129,10 @@ def best_option(route):
 def card(route, width):
     o = best_option(route)
     rows = [
-        [P(route.get("route", "").upper(), CARD_ROUTE)],
-        [P(o.get("price", "-"), CARD_PRICE)],
-        [P(" · ".join(x for x in (o.get("airline", ""), o.get("dates", "")) if x), CARD_LINE)],
-        [P(" · ".join(x for x in (o.get("flights", ""), o.get("site", "")) if x), CARD_SMALL)],
+        [T(route.get("route", "").upper(), CARD_ROUTE)],
+        [T(o.get("price", "-"), CARD_PRICE)],
+        [T(" · ".join(x for x in (o.get("airline", ""), o.get("dates", "")) if x), CARD_LINE)],
+        [T(" · ".join(x for x in (o.get("flights", ""), o.get("site", "")) if x), CARD_SMALL)],
     ]
     for extra in (o.get("price_note"), route.get("note")):
         if extra:
@@ -171,11 +181,11 @@ def options_table(routes):
             best = bool(o.get("best"))
             label = " · ".join(x for x in (o.get("airline", ""), o.get("dates", "")) if x)
             data.append([
-                P(route.get("route", "") if k == 0 else "", TDB),
-                Paragraph((star if best else "") + esc(label), TDB if best else TD),
-                P(o.get("flights", ""), TD),
-                P(o.get("site", ""), TD),
-                P(o.get("price", ""), TDRB if best else TDR),
+                T(route.get("route", "") if k == 0 else "", TDB),
+                Paragraph((star if best else "") + esc_plain(label), TDB if best else TD),
+                T(o.get("flights", ""), TD),
+                T(o.get("site", ""), TD),
+                T(o.get("price", ""), TDRB if best else TDR),
             ])
             row = len(data) - 1
             st.append(("LINEBELOW", (0, row), (-1, row), 0.5, RULE))

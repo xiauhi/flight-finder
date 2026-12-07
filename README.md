@@ -22,7 +22,7 @@ payment details.
 
 - [Claude Code](https://claude.com/claude-code)
 - The **Claude in Chrome** extension, installed and connected to Claude Code
-- For the PDF: Python 3 with `reportlab` (`pip install reportlab`)
+- For the PDF: Python 3 with `reportlab` (`pip install "reportlab>=4,<6"`)
 
 ## Install
 

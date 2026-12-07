@@ -51,9 +51,9 @@ Times are listed as out-departure, out-arrival, back-departure, back-arrival.
 If nothing on page 1 fits, scroll down or add `&depTimeInt=...` filters, but
 check that the site kept them.
 
-Trick for long scans: save the script once with
-`localStorage.__p = String.raw\`<script>\``, then each later call is just
-`await eval(localStorage.__p)`.
+Send the whole script with each call. Don't store it on the site (for example
+in `localStorage`) and run it from there: the site's own scripts could change
+it.
 
 ---
 
